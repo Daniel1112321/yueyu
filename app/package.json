@@ -1,0 +1,76 @@
+{
+  "name": "yueyu-desktop-companion",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "electron/main.mjs",
+  "description": "月语 - 本地优先的 Windows 像素桌宠 AI 伴侣",
+  "author": "YueYu Contributors",
+  "scripts": {
+    "generate:icon": "node scripts/generate-app-icon.mjs",
+    "verify:pet-runtime": "node scripts/verify-pet-runtime.mjs",
+    "dev": "vite",
+    "dev:app": "concurrently -k \"vite --host 0.0.0.0\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+    "build": "vite build",
+    "build:portable": "vite build && electron-builder --win portable zip",
+    "build:portable:f-drive": "vite build && node scripts/package-f-drive-portable.mjs",
+    "test": "vitest run",
+    "harness:time": "node scripts/run-temporal-harness.mjs",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
+    "adm-zip": "^0.5.16",
+    "better-sqlite3": "^12.4.1",
+    "framer-motion": "^12.23.24",
+    "png-chunk-text": "^1.0.0",
+    "png-chunks-encode": "^1.0.0",
+    "png-chunks-extract": "^1.0.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.7",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@vitejs/plugin-react": "5.0.4",
+    "concurrently": "^9.2.1",
+    "electron": "^39.2.3",
+    "electron-builder": "^26.0.12",
+    "sharp": "^0.35.3",
+    "typescript": "^5.9.3",
+    "vite": "6.4.2",
+    "vitest": "^4.0.8",
+    "wait-on": "^9.0.1"
+  },
+  "build": {
+    "appId": "com.yueyu.companion",
+    "productName": "月语",
+    "asar": true,
+    "directories": {
+      "output": "../dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "zip"
+      ],
+      "icon": "electron/assets/app-icon.ico",
+      "artifactName": "YueYu-${version}-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "YueYu-Portable-${version}-${arch}.${ext}",
+      "useZip": true
+    },
+    "npmRebuild": true
+  }
+}
